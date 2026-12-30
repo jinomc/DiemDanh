@@ -9,9 +9,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: mvn -B package
+      - name: Build
+        run: |
+          for f in *.zip; do if [ -f "$f" ]; then unzip -oq "$f"; fi; done
+          POM=$(find . -name pom.xml | head -n 1)
+          if [ -z "$POM" ]; then echo "Chua tai pom.xml len"; find . -type f -not -path './.git/*'; exit 1; fi
+          mvn -B package -f "$POM"
       - uses: actions/upload-artifact@v4
         with:
           name: DiemDanh-jar
-          path: target/DiemDanh-1.0.jar
+          path: '**/target/DiemDanh-1.0.jar'
+
           

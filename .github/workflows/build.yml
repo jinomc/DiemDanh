@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DiemDanh-jar
+          path: target/DiemDanh-1.0.jar
+          
